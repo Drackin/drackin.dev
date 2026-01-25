@@ -24,7 +24,7 @@
 
             <NuxtLink
                 href="https://github.com/Drackin/Draconv"
-                class="border-r border-b-2 border-b-green-500 border-gray-800 text-white max-mdhidden px-7 h-full flex space-x-2 items-center justify-center transition duration-200 text-shadow-lg"
+                class="border-r border-b-2 border-b-green-500 border-gray-800 text-white max-md:hidden px-7 h-full flex space-x-2 items-center justify-center transition duration-200 text-shadow-lg"
             >
                 <Icon name="solar:square-top-down-outline" class="text-lg" />
                 <p>draconv - file converter</p>
