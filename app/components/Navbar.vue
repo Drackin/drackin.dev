@@ -5,33 +5,41 @@
                 href="/"
                 class="md:border-r border-0 pl-5 md:w-56 pr-5 text-sm border-gray-800 h-full flex items-center transition duration-200 hover:text-white hover:border-b-2 hover:border-b-orange-500"
             >
-                drackin.com
+                drackin.dev
             </NuxtLink>
 
             <NuxtLink
                 v-for="nav, i in navs"
                 :href="nav.link"
                 :key="i"
-                :class="
+                :class="[
+                    'border-r border-gray-800 hidden px-7 h-full md:flex items-center justify-center transition duration-200',
                     $route.path === nav.link
-                        ? 'border-r border-gray-800 hidden px-7 h-full md:flex items-center justify-center text-white border-b-2 border-b-orange-500 transition duration-200'
-                        : 'border-r border-gray-800 hidden px-7 h-full md:flex items-center justify-center hover:border-b-2 hover:border-b-blue-500 hover:text-white transition duration-200'
-                "
+                        ? 'text-white border-b-2 border-b-orange-500'
+                        : 'hover:border-b-2 hover:border-b-blue-500 hover:text-white'
+                ]"
             >
                 {{ nav.name }}
+            </NuxtLink>
+
+            <NuxtLink
+                href="https://github.com/Drackin/Draconv"
+                class="border-r border-b-2 border-b-green-500 border-gray-800 text-white max-mdhidden px-7 h-full flex space-x-2 items-center justify-center transition duration-200 text-shadow-lg"
+            >
+                <Icon name="solar:square-top-down-outline" class="text-lg" />
+                <p>draconv - file converter</p>
             </NuxtLink>
         </div>
 
         <div class="md:flex w-44 items-center hidden text-sm h-full border-l justify-center border-gray-800 ">
-            <a
+            <NuxtLink
                 href="/go/spotify"
-                class="h-full w-full flex space-x-2 items-center hover:border-b-2 hover:border-b-blue-500 justify-center hover:text-white transition duration-200"
+                class="h-full w-full flex space-x-2 items-center hover:border-b-2 hover:border-b-green-500 justify-center hover:text-white transition duration-200"
                 target="_blank"
-                rel="noreferrer"
             >
                 <Icon name="simple-icons:spotify" class="text-lg" />
                 <p>spotify</p>
-            </a>
+            </NuxtLink>
         </div>
 
         <button
@@ -59,7 +67,17 @@
                         {{ nav.name }}
                     </NuxtLink>
     
-                    <a
+                    <NuxtLink
+                        href="https://github.com/Drackin/Draconv"
+                        target="_blank"
+                        rel="noreferrer"
+                        class="border-b border-l-2 py-3 border-b-gray-800 pl-5 w-full flex items-center space-x-2 border-l-green-500 hover:text-white transition duration-200"
+                    >
+                        <Icon name="solar:square-top-down-outline" class="text-lg" />
+                        <span>draconv - file converter</span>
+                    </NuxtLink>
+
+                    <NuxtLink
                         href="/go/spotify"
                         target="_blank"
                         rel="noreferrer"
@@ -67,11 +85,11 @@
                     >
                         <Icon name="simple-icons:spotify" class="text-lg" />
                         <span>spotify</span>
-                    </a>
+                    </NuxtLink>
                 </main>
     
                 <footer class="h-10 flex w-full border-t border-gray-800 items-center justify-between">
-                    <a
+                    <NuxtLink
                         v-for="footer, i in footers"
                         :href="footer.url"
                         :key="i"
@@ -80,7 +98,7 @@
                         class="md:w-[20%] flex w-full justify-center border-l border-gray-800 h-full items-center"
                     >
                         <Icon :name="footer.icon" />
-                    </a>
+                    </NuxtLink>
                 </footer>
             </div>
 

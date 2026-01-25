@@ -1,8 +1,9 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
     devtools: { enabled: true },
-    modules: ["@unocss/nuxt", "nuxt-icon", "@nuxt/image", "@pinia/nuxt"],
-    css: ["@unocss/reset/tailwind.css", "~/assets/main.css"],
+    compatibilityDate: "2026-01-25",
+    modules: ["@nuxt/image", "@pinia/nuxt", "@nuxtjs/tailwindcss", "@nuxt/icon"],
+    css: ["~/assets/main.css"],
     image: {
         ipx: {
             maxAge: 60 * 60 * 1000
@@ -35,6 +36,12 @@ export default defineNuxtConfig({
                 lang: "en"
             },
         },
-        pageTransition: { name: "page", mode: "out-in" }
+        pageTransition: { name: "page", mode: "out-in" },
     },
+    runtimeConfig: {
+        wt_api_key: process.env.WT_API_KEY,
+        sp_client_id: process.env.SP_CLIENT_ID,
+        sp_client_secret: process.env.SP_CLIENT_SECRET,
+        sp_refresh_token: process.env.SP_REFRESH_TOKEN,
+    }
 });

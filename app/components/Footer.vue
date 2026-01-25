@@ -52,7 +52,7 @@ const footers = [
         icon: "simple-icons:discord",
     },
     {
-        url: "mailto:contact@drackin.com",
+        url: "mailto:contact@drackin.dev",
         icon: "simple-icons:maildotru",
     },
 ];

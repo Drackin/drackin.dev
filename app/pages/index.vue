@@ -1,6 +1,6 @@
 <template>
     <div class="w-full h-full flex text-white justify-center items-center">
-        <div class="flex w-7/10 rounded-xl items-center justify-center flex-col-reverse md:flex md:flex-row text-center md:text-start justify-evenly md:space-x-5 space-y-3 md:space-x-0">
+        <div class="flex w-[70%] rounded-xl items-center justify-evenly max-md:justify-center max-md:flex-col-reverse text-center md:text-start md:space-x-5 space-y-3">
             <main class="h-[60%] flex flex-col justify-center items-center md:items-start space-y-4 pt-3 md:pt-0">
                 <p class="text-gray-300">Hi Everybody! I am</p>
 
@@ -15,8 +15,7 @@
                         <p class="text-blue-400 text-2xl">> $ whoami</p>
 
                         <p class="text-sm">
-                            I'm 17 years old and I'm a Full-Stack Developer. I am a high school
-                            student and I live in Izmir/Turkey. My hobbies are playing violin and guitar, sports and programming.
+                            I'm a 19 years old software developer from Turkey. I graduated from high school last year. I also love motorcycles. I enjoy group rides and exploring places with my other biker friends. Also interested in music for 10 years, playing violin and electric guitar.
                         </p>
                     </main>
 

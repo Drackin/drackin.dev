@@ -1,7 +1,7 @@
 <template>
     <div class="h-full flex sm:items-center sm:overflow-auto">
         <section class="w-full flex-wrap flex justify-center sm:items-center">
-            <a
+            <NuxtLink
                 v-for="(repo, i) in repos"
                 :href="repo.html_url"
                 target="_blank"
@@ -32,7 +32,7 @@
 
                     <p class="text-sm line-clamp-4 break-words">{{ repo.description }}</p>
                 </header>
-            </a>
+            </NuxtLink>
         </section>
     </div>
 </template>

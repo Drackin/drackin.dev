@@ -1,12 +1,12 @@
 <template>
-    <div class="h-full flex md:items-center">
-        <section class="w-full flex-wrap flex justify-center md:items-center p-3">
+    <div class="w-full h-full flex justify-center md:items-center">
+        <section class="md:w-[70%] flex-wrap flex justify-center md:items-center p-3 gap-3">
             <a
                 v-for="tech, i in techs"
                 :href="tech.url"
                 target="_blank"
                 rel="noreferrer"
-                class="flex items-center md:w-48 w-full shadow md:mx-2 my-2 rounded-md h-16 transition duration-200 hover:-translate-y-1"
+                class="flex items-center w-48 max-md:w-full shadow rounded-md h-16 transition duration-200 hover:-translate-y-1"
                 :key="i"
             >
                 <aside class="bg-[#011221] text-xl w-1/3 h-full flex items-center justify-center rounded-tl-md rounded-bl-md">
@@ -71,11 +71,6 @@ const techs = [
         tech: "HTML",
         url: "https://w3schools.com/html/",
         icon: "simple-icons:html5",
-    },
-    {
-        tech: "SASS",
-        url: "https://sass-lang.com/",
-        icon: "simple-icons:sass",
     },
     {
         tech: "React.js",
