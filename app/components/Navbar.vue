@@ -23,7 +23,7 @@
             </NuxtLink>
 
             <NuxtLink
-                href="https://github.com/Drackin/Draconv"
+                href="https://draconv.drackin.dev"
                 class="border-r border-b-2 border-b-green-500 border-gray-800 text-white max-md:hidden px-7 h-full flex space-x-2 items-center justify-center transition duration-200 text-shadow-lg"
             >
                 <Icon name="solar:square-top-down-outline" class="text-lg" />
@@ -49,8 +49,8 @@
             <Icon :name="!menuOpen ? 'solar:hamburger-menu-linear' : 'uil:times'" class="text-2xl" />
         </button>
 
-        <nav ref="mobileNav" class="hidden absolute top-10 right-0 w-full backdrop-blur-xl z-50" style="height: calc(100vh - 2.5rem);">
-            <div class="w-full h-full flex flex-col justify-between">
+        <nav ref="mobileNav" class="hidden absolute top-10 right-0 w-full z-50" style="height: calc(100vh - 2.5rem);">
+            <div class="w-full backdrop-blur-xl flex flex-col justify-between">
                 <main class="flex flex-col text-base w-full text-white justify-between">
                     <NuxtLink
                         v-for="nav, i in navs"
@@ -68,7 +68,7 @@
                     </NuxtLink>
     
                     <NuxtLink
-                        href="https://github.com/Drackin/Draconv"
+                        href="https://draconv.drackin.dev"
                         target="_blank"
                         rel="noreferrer"
                         class="border-b border-l-2 py-3 border-b-gray-800 pl-5 w-full flex items-center space-x-2 border-l-green-500 hover:text-white transition duration-200"
@@ -88,7 +88,7 @@
                     </NuxtLink>
                 </main>
     
-                <footer class="h-10 flex w-full border-t border-gray-800 items-center justify-between">
+                <footer class="h-10 flex w-full border-b border-gray-800 items-center justify-between">
                     <NuxtLink
                         v-for="footer, i in footers"
                         :href="footer.url"
