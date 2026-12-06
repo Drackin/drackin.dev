@@ -1,16 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&family=Geist:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
 
 :root {
-    background: #001728;
+    font-family: 'Geist', sans-serif;
+    background-color: #0b0b0b;
     color: #fff;
-    /* background-image: url("/bg.webp");
-    background-repeat: repeat-y;
-    background-size: cover;
-    background-position: center; */
-    font-family: 'Fira Code', monospace;
+    background-image:
+        radial-gradient(ellipse 60% 55% at 50% -10%, rgba(255, 255, 255, 0.14), transparent 75%),
+        radial-gradient(ellipse 45% 65% at 100% 80%, rgba(255, 255, 255, 0.06), transparent 75%),
+        repeating-radial-gradient(ellipse at 100% 0%, transparent 0 79px, rgba(255, 255, 255, 0.045) 80px 81px, transparent 82px 160px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.1) 0.7px, transparent 1px),
+        linear-gradient(135deg, #161616, #0b0b0b 60%, #111);
+    background-size: auto, auto, auto, 24px 24px, auto;
+    background-attachment: fixed;
 }
-@media screen and (min-width: 768px) {
-    #main {
-        height: calc(100% - 7.5rem);
-    }
+
+.font-mono {
+    font-family: 'Geist Mono', monospace;
 }

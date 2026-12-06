@@ -1,43 +1,179 @@
 <template>
-    <div class="w-full h-full flex text-white justify-center items-center">
-        <div class="flex w-[70%] rounded-xl items-center justify-evenly max-md:justify-center max-md:flex-col-reverse text-center md:text-start md:space-x-5 space-y-3">
-            <main class="h-[60%] flex flex-col justify-center items-center md:items-start space-y-4 pt-3 md:pt-0">
-                <p class="text-gray-300">Hi Everybody! I am</p>
+    <div class="h-full">
+        <section id="about" aria-labelledby="hero-name">
+            <div class="hero-layout">
+                <header>
+                    <h1 id="hero-name">Sonay<span class="alias"><span aria-hidden="true" class="text-gray-400">// </span>Drackin</span></h1>
+                    <p class="hero-detail">Software Developer · Turkey</p>
+                </header>
 
-                <h1 class="md:text-5xl text-4xl">Drackin</h1>
+                <button type="button" class="sketch" aria-label="Replay Drackin's portrait drawing" @click="sketchReplay++">
+                    <img :src="sketchReplay ? `/sketch.svg?replay=${sketchReplay}` : '/sketch.svg'" alt="" width="600" height="1060" />
+                    <span class="sketch-caption">Sonay // Drackin</span>
+                </button>
+            </div>
+        </section>
 
-                <section class="md:w-96 w-12/10 backdrop-blur-sm">
-                    <header class="w-full h-8 bg-black bg-opacity-40 rounded-t-xl flex space-x-1 items-center px-3">
-                        <div v-for="color in colors" :class="`w-3 h-3 rounded-full ${color}`" />
-                    </header>
+        <StripedDivider />
 
-                    <main class="w-full bg-black bg-opacity-20 p-3 rounded-b-xl text-start space-y-3">
-                        <p class="text-blue-400 text-2xl">> $ whoami</p>
+        <section class="py-8">
+            <h1 class="mb-4 mx-10 max-md:mx-5 text-2xl">about me</h1>
 
-                        <p class="text-sm">
-                            I'm a 19 years old software developer from Turkey. I graduated from high school last year. I also love motorcycles. I enjoy group rides and exploring places with my other biker friends. Also interested in music for 10 years, playing violin and electric guitar.
-                        </p>
-                    </main>
+            <div class="w-full flex justify-center px-10">
+                <div class="md:w-6/10 w-12/10 text- text-gray-300">
+                    <p>
+                        Hey! I am Sonay. I am a software developer living in Turkey. I have a passion for creating innovative and efficient solutions. I have experience in various programming languages and frameworks, and I enjoy learning new technologies to stay up-to-date in the ever-evolving field of software development.
+                    </p>
 
-                </section>
+                    <p class="mt-4">
+                        I co-founded <NuxtLink href="https://paquetlabs.com" target="_blank" rel="noreferrer" class="text-white decoration-dotted">Paquet LLC</NuxtLink>, a software development company that specializes in building web and mobile applications. Through this venture, I have gained valuable experience in project management, team collaboration, and client communication. I am proud of the work we have accomplished and the positive impact we have made for our clients.
+                    </p>
 
-            </main>
+                    <p class="mt-4">
+                        In addition to my technical skills, I am a strong communicator and team player. I believe that collaboration and effective communication are key to successful project outcomes. I am always eager to contribute my ideas and learn from others in a team environment.
+                    </p>
 
-            <NuxtImg
-                src="https://avatars.githubusercontent.com/u/78258229"
-                alt="Drackin's Avatar"
-                placeholder
-                format="webp"
-                class="md:w-[20rem] md:h-[20rem] w-60 h-60 rounded-xl"
-            />
-        </div>
+                    <p class="mt-4">
+                        Outside of work, I enjoy exploring new places, trying out different cuisines, and spending time with friends and family. I also have a keen interest in music and enjoy playing the guitar in my free time.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <StripedDivider />
+        
+        <section id="techs" class="py-8">
+            <h1 class="mb-4 mx-10 max-md:mx-5 text-2xl">technologies i use</h1>
+            <TechsSection />
+        </section>
+
+        <StripedDivider />
+
+        <section id="projects">
+            <h1 class="my-4 mx-10 max-md:mx-5 text-2xl">projects and experiences</h1>
+            <ProjectsSection />
+        </section>
+
+        <StripedDivider />
+        
+        <section id="repos" class="pb-4">
+            <h1 class="my-4 mx-10 max-md:mx-5 text-2xl">my repositories</h1>
+            <ReposSection />
+        </section>
+
+        <StripedDivider />
+
+        <section id="stats">
+            <h1 class="my-4 mx-10 max-md:mx-5 text-2xl">stats</h1>
+            <ContributionCalendar />
+        </section>
+
+        <StripedDivider />
+
+        <section id="contact">
+            <h1 class="my-4 mx-10 max-md:mx-5 text-2xl">contact</h1>
+            <ContactSection />
+        </section>
     </div>
 </template>
 
 <script setup>
-const colors = [
-    "bg-red-500",
-    "bg-yellow-500",
-    "bg-green-500",
-]
+const sketchReplay = ref(0)
 </script>
+
+<style scoped>
+#about {
+    container-type: inline-size;
+    overflow: hidden;
+    background-color: #181818;
+    background-image: radial-gradient(#343430 0.65px, transparent 0.85px);
+    background-size: 10px 10px;
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32%;
+    align-items: center;
+    gap: 6%;
+    padding: clamp(2.5rem, 7cqw, 5rem) 8%;
+}
+
+#hero-name {
+    font-family: 'Geist', sans-serif;
+    font-weight: 600;
+    font-size: clamp(3rem, 12cqw, 8rem);
+    line-height: .94;
+    letter-spacing: -.075em;
+    color: #f5f2e9;
+}
+
+.alias {
+    display: block;
+    margin-top: .65em;
+    font: 400 .32em/1.2 'Geist Mono', monospace;
+    letter-spacing: -.05em;
+}
+
+
+.hero-detail {
+    white-space: nowrap;
+    margin-top: 1.6rem;
+    color: #bab9b1;
+    font-size: clamp(.8rem, 2cqw, 1rem);
+}
+
+.sketch {
+    display: grid;
+    justify-items: center;
+    padding: 8% 8% 0;
+    color: #252620;
+    background: #e8e5d9;
+    box-shadow: 4px 6px 0 #080808;
+    transform: rotate(3deg);
+    cursor: pointer;
+}
+
+.sketch img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 40%;
+}
+
+.sketch-caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row-reverse;
+    width: 100%;
+    border-top: 1px solid #adaca1;
+    padding: .6em 0;
+    font: 500 clamp(.65rem, 1.5cqw, .8rem)/1.2 'Geist Mono', monospace;
+}
+
+.sketch:hover .sketch-caption {
+    text-decoration: underline;
+}
+
+.sketch:focus-visible {
+    outline: 3px solid #bacc87;
+    outline-offset: 6px;
+}
+
+@container (max-width: 28rem) {
+    .hero-layout {
+        grid-template-columns: minmax(0, 1fr) 34%;
+        gap: 4%;
+        padding-inline: 6%;
+    }
+
+    .hero-detail {
+        max-width: 12ch;
+        margin-top: 1rem;
+    }
+}
+
+h1 {
+    font-family: 'Geist Mono', monospace;
+}
+</style>

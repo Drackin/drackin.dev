@@ -1,18 +1,18 @@
 <template>
-    <div class="w-full h-full flex justify-center md:items-center">
-        <section class="md:w-[70%] flex-wrap flex justify-center md:items-center p-3 gap-3">
+    <div class="w-full flex justify-center md:items-center">
+        <section class="flex-wrap flex justify-center md:items-center p-3 gap-3">
             <a
                 v-for="tech, i in techs"
                 :href="tech.url"
                 target="_blank"
                 rel="noreferrer"
-                class="flex items-center w-48 max-md:w-full shadow rounded-md h-16 transition duration-200 hover:-translate-y-1"
+                class="group flex items-center justify-center bg-neutral-900 space-x-3 w-36 shadow rounded-md h-16 transition duration-200 hover:-translate-y-1"
                 :key="i"
             >
-                <aside class="bg-[#011221] text-xl w-1/3 h-full flex items-center justify-center rounded-tl-md rounded-bl-md">
-                    <Icon :name="tech.icon" />
+                <aside class="text-xl h-full flex items-center justify-center rounded-tl-md rounded-bl-md">
+                    <Icon :name="tech.icon" class="grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0" />
                 </aside>
-                <p class="bg-white bg-opacity-10 w-2/3 h-full text-sm flex items-center justify-center rounded-tr-md rounded-br-md">
+                <p class="bg-neutral-900 bg-opacity-10 w- h-full text-sm flex items-center justify-center rounded-tr-md rounded-br-md">
                     {{ tech.tech }}
                 </p>
             </a>
@@ -25,112 +25,97 @@ const techs = [
     {
         tech: "JavaScript",
         url: "https://developer.mozilla.org/en/docs/Web/JavaScript",
-        icon: "simple-icons:javascript",
+        icon: "logos:javascript",
     },
     {
         tech: "Python",
         url: "https://python.org/",
-        icon: "simple-icons:python",
+        icon: "logos:python",
     },
     {
         tech: "Java",
         url: "https://java.com/",
-        icon: "fa6-brands:java",
+        icon: "logos:java",
     },
     {
         tech: "Kotlin",
         url: "https://kotlinlang.org",
-        icon: "simple-icons:kotlin",
+        icon: "logos:kotlin-icon",
     },
     {
         tech: "C",
         url: "https://www.tutorialspoint.com/cprogramming/",
-        icon: "devicon-plain:c",
+        icon: "logos:c",
     },
     {
         tech: "C++",
         url: "https://cplusplus.com/",
-        icon: "devicon-plain:cplusplus",
+        icon: "logos:c-plusplus",
     },
     {
         tech: "C#",
         url: "https://docs.microsoft.com/en-us/dotnet/csharp/",
-        icon: "devicon-plain:csharp",
+        icon: "logos:c-sharp",
     },
     {
         tech: "Rust",
         url: "https://rust-lang.org",
-        icon: "simple-icons:rust",
+        icon: "logos:rust",
     },
     {
         tech: "TypeScript",
         url: "https://typescriptlang.org/",
-        icon: "simple-icons:typescript",
+        icon: "logos:typescript-icon",
     },
     {
         tech: "HTML",
         url: "https://w3schools.com/html/",
-        icon: "simple-icons:html5",
+        icon: "logos:html-5",
     },
     {
-        tech: "React.js",
+        tech: "React",
         url: "https://reactjs.org/",
-        icon: "simple-icons:react",
+        icon: "logos:react",
     },
     {
-        tech: "Vue.js",
+        tech: "Vue",
         url: "https://vuejs.org/",
-        icon: "simple-icons:vuedotjs",
+        icon: "logos:vue",
     },
     {
         tech: "Svelte",
         url: "https://svelte.dev/",
-        icon: "simple-icons:svelte",
+        icon: "logos:svelte-icon",
     },
     {
         tech: "Git",
         url: "https://git-scm.com/",
-        icon: "simple-icons:git",
-    },
-    {
-        tech: "GitHub",
-        url: "https://github.com",
-        icon: "simple-icons:github",
+        icon: "logos:git-icon",
     },
     {
         tech: "Tailwind",
         url: "https://tailwindcss.com/",
-        icon: "simple-icons:tailwindcss",
+        icon: "logos:tailwindcss-icon",
     },
     {
         tech: "VS Code",
         url: "https://code.visualstudio.com/",
-        icon: "simple-icons:visualstudiocode",
+        icon: "logos:visual-studio-code",
     },
     {
         tech: "Next.js",
         url: "https://nextjs.org/",
-        icon: "simple-icons:nextdotjs",
+        icon: "logos:nextjs-icon",
     },
     {
         tech: "Nuxt.js",
         url: "https://nuxtjs.org/",
-        icon: "simple-icons:nuxtdotjs",
+        icon: "logos:nuxt-icon",
     },
     {
         tech: "Node.js",
         url: "https://nodejs.org/",
-        icon: "simple-icons:nodedotjs",
+        icon: "logos:nodejs-icon",
     },
-    {
-        tech: "Photoshop",
-        url: "https://www.adobe.com/products/photoshop.html",
-        icon: "simple-icons:adobephotoshop",
-    },
-    {
-        tech: "Premiere Pro",
-        url: "https://www.adobe.com/products/premiere.html",
-        icon: "simple-icons:adobepremierepro",
-    }
 ];
 </script>

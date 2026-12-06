@@ -1,8 +1,22 @@
+import tailwindcss from "@tailwindcss/vite";
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
     devtools: { enabled: true },
     compatibilityDate: "2026-01-25",
-    modules: ["@nuxt/image", "@pinia/nuxt", "@nuxtjs/tailwindcss", "@nuxt/icon"],
+    routeRules: {
+        "/techs": { redirect: "/#techs" },
+        "/repos": { redirect: "/#repos" },
+        "/stats": { redirect: "/#contact" },
+    },
+    vite: {
+        // pnpm installs a second vite@7.3.0 for @tailwindcss/vite because its
+        // subtree resolves vite's optional lightningcss peer, so that copy's
+        // `Plugin` type is distinct from the one Nuxt's `vite.plugins` expects.
+        // Same runtime version — only the declarations are unrelated.
+        plugins: [tailwindcss() as any],
+    },
+    modules: ["@nuxt/image", "@pinia/nuxt", "@nuxt/icon"],
     css: ["~/assets/main.css"],
     image: {
         ipx: {
