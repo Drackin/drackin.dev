@@ -29,7 +29,7 @@ export default defineNuxtConfig({
             link: [
                 {
                     rel: "icon",
-                    href: "https://avatars.githubusercontent.com/u/78258229",
+                    href: "/favicon.png",
                 },
             ],
             meta: [

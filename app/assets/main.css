@@ -8,11 +8,16 @@
     background-image:
         radial-gradient(ellipse 60% 55% at 50% -10%, rgba(255, 255, 255, 0.14), transparent 75%),
         radial-gradient(ellipse 45% 65% at 100% 80%, rgba(255, 255, 255, 0.06), transparent 75%),
-        repeating-radial-gradient(ellipse at 100% 0%, transparent 0 79px, rgba(255, 255, 255, 0.045) 80px 81px, transparent 82px 160px),
+        repeating-radial-gradient(ellipse 100vw 100vh at 100% 0%, transparent 0 79px, rgba(255, 255, 255, 0.045) 80px 81px, transparent 82px 160px),
         radial-gradient(circle, rgba(255, 255, 255, 0.1) 0.7px, transparent 1px),
         linear-gradient(135deg, #161616, #0b0b0b 60%, #111);
     background-size: auto, auto, auto, 24px 24px, auto;
-    background-attachment: fixed;
+}
+
+@media (width < 48rem) {
+    :root {
+        scroll-padding-top: calc(4rem + 1px);
+    }
 }
 
 .font-mono {

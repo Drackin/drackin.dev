@@ -12,7 +12,7 @@
                     <span class="block font-mono group-hover:underline">{{ link.name }}</span>
                     <span class="block text-sm text-neutral-400 wrap-anywhere">{{ link.username }}</span>
                 </span>
-                <span class="ml-auto text-neutral-400" aria-hidden="true">↗</span>
+                <Icon name="lucide:arrow-up-right" mode="svg" aria-hidden="true" class="ml-auto shrink-0 text-neutral-400" />
             </a>
         </li>
     </ul>

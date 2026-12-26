@@ -1,5 +1,5 @@
 <template>
-    <figure class="border-y border-neutral-800 bg-neutral-950 px-4 py-8 sm:px-10" aria-label="GitHub contributions">
+    <figure class="border-y border-neutral-800 bg-neutral-900 px-4 py-8 sm:px-10" aria-label="GitHub contributions">
         <template v-if="data">
             <div class="overflow-x-auto" tabindex="0" aria-label="Daily GitHub activity calendar">
                 <div class="min-w-160" :style="{ '--weeks': weeks }">
@@ -28,7 +28,7 @@
                 </span>
             </figcaption>
         </template>
-        <a v-else-if="error" :href="profile" class="text-sm text-neutral-400 underline">View contributions on GitHub ↗</a>
+        <a v-else-if="error" :href="profile" class="text-sm text-neutral-400 underline">View contributions on GitHub <Icon name="lucide:arrow-up-right" mode="svg" aria-hidden="true" class="inline" /></a>
         <p v-else role="status" class="text-sm text-neutral-400">Loading GitHub contributions…</p>
     </figure>
 </template>

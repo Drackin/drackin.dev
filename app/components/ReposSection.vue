@@ -5,7 +5,7 @@
         </p>
         <p v-else-if="error" class="py-4 text-sm text-neutral-400">
             Couldn’t load repositories.
-            <a href="https://github.com/Drackin?tab=repositories" class="text-[#cee19f] underline">View on GitHub ↗</a>
+            <a href="https://github.com/Drackin?tab=repositories" class="text-[#cee19f] underline">View on GitHub <Icon name="lucide:arrow-up-right" mode="svg" aria-hidden="true" class="inline" /></a>
         </p>
         <ul v-else-if="repos?.length" class="repo-grid">
             <li v-for="repo in repos" :key="repo.id" class="min-w-0">
@@ -19,7 +19,7 @@
                         <h2 class="font-mono text-lg leading-tight font-medium tracking-tight text-[#f5f2e9] wrap-anywhere">
                             {{ repo.name }}
                         </h2>
-                        <span aria-hidden="true" class="text-neutral-500 group-hover:text-white group-focus-visible:text-white">↗</span>
+                        <Icon name="lucide:arrow-up-right" mode="svg" aria-hidden="true" class="shrink-0 text-neutral-500 group-hover:text-white group-focus-visible:text-white" />
                     </div>
                     <p v-if="repo.description" class="line-clamp-3 text-sm leading-relaxed text-neutral-400 wrap-anywhere">
                         {{ repo.description }}

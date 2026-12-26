@@ -1,14 +1,15 @@
 ﻿<template>
     <nav
         aria-label="Primary"
-        class="@container relative z-50 w-full shrink-0 md:border-x border-b border-neutral-700 bg-[#141413] font-mono text-[#f5f2e9]"
+        class="@container relative z-50 w-full shrink-0 md:border-x border-b border-neutral-700 bg-[#141414] font-mono text-[#f5f2e9] max-md:sticky max-md:top-0 max-md:motion-safe:transition-transform max-md:motion-safe:duration-200 max-md:has-focus-visible:translate-y-0"
+        :class="{ 'max-md:-translate-y-full': navHidden && !menuOpen }"
         @keydown.esc="closeMenu"
         @focusout="leaveNav"
     >
         <div class="flex h-16 items-center justify-between gap-4 px-[5%]">
-            <a href="#about" class="flex min-h-11 items-center text-lg font-semibold tracking-tight" @click="menuOpen = false">
+            <button @click="() => { menuOpen = false; scrollTo('about') }" class="flex min-h-11 items-center text-lg font-semibold tracking-tight">
                 drackin<span class="text-neutral-400">.dev</span>
-            </a>
+            </button>
 
             <button
                 ref="toggle"
@@ -23,16 +24,16 @@
             </button>
 
             <div id="nav-links" class="nav-links" :class="{ open: menuOpen }">
-                <a
+                <button
                     v-for="section in sections"
                     :key="section"
                     :href="'#' + section"
                     :aria-current="($route.hash || '#about') === '#' + section ? 'location' : undefined"
                     class="section-link flex min-h-11 items-center rounded px-3 text-sm text-neutral-400 hover:text-white"
-                    @click="menuOpen = false"
+                    @click="() => { menuOpen = false; scrollTo(section); }"
                 >
                     {{ section }}
-                </a>
+                </button>
                 <a
                     href="/go/spotify"
                     target="_blank"
@@ -40,7 +41,7 @@
                     class="flex min-h-11 items-center gap-2 px-3 text-sm text-[#cee19f] hover:text-white @min-[38rem]:ml-auto"
                     @click="menuOpen = false"
                 >
-                    <Icon name="simple-icons:spotify" /> spotify <span aria-hidden="true">↗</span>
+                    <Icon name="simple-icons:spotify" /> spotify <Icon name="lucide:arrow-up-right" mode="svg" aria-hidden="true" />
                 </a>
                 <div class="mt-2 flex justify-between border-t border-neutral-700 pt-2 @min-[38rem]:hidden">
                     <a
@@ -63,8 +64,24 @@
 
 <script setup lang="ts">
 const menuOpen = ref(false)
+const navHidden = ref(false)
 const toggle = ref<HTMLButtonElement | null>(null)
-const sections = ['about', 'techs', 'repos', 'stats', 'contact']
+const sections = ['about', 'techs', 'projects', 'repos', 'stats', 'contact']
+let lastScrollY = 0
+
+function updateNavbar() {
+    const y = Math.max(0, window.scrollY)
+    if (y === lastScrollY) return
+    navHidden.value = !menuOpen.value && y >= 64 && y > lastScrollY
+    lastScrollY = y
+}
+
+onMounted(() => {
+    lastScrollY = window.scrollY
+    window.addEventListener('scroll', updateNavbar, { passive: true })
+})
+
+onUnmounted(() => window.removeEventListener('scroll', updateNavbar))
 
 function closeMenu() {
     if (menuOpen.value) {
@@ -76,6 +93,14 @@ function closeMenu() {
 function leaveNav(event: FocusEvent) {
     if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) {
         menuOpen.value = false
+    }
+}
+
+const scrollTo = (id: string) => {
+    const target = document.getElementById(id);
+
+    if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 }
 </script>

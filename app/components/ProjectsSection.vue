@@ -16,7 +16,7 @@
                     </ol>
                     <p class="col-span-full mt-1 font-mono text-xs break-all text-neutral-400">{{ hostname(project.url) }}</p>
                 </div>
-                <span aria-hidden="true" class="col-start-3 row-start-1 ml-auto text-neutral-400">↗</span>
+                <Icon name="lucide:arrow-up-right" mode="svg" aria-hidden="true" class="col-start-3 row-start-1 ml-auto shrink-0 text-neutral-400" />
             </NuxtLink>
         </li>
     </ul>
@@ -36,6 +36,18 @@ const projects = ref([
             "Creating a portfolio of web and mobile applications.",
             "Implementing best practices for software development.",
             "Learning how to manage a team of developers and designers.",
+        ],
+    },
+    {
+        name: "Minion",
+        url: "https://github.com/minion-js",
+        image: "https://avatars.githubusercontent.com/u/355064894",
+        description: "Minion is a framework for building fast cross-platform mobile apps in React, Svelte and Vue.",
+        achievements: [
+            "Creating a framework that allows developers to build cross-platform mobile apps with ease.",
+            "Designing a flexible architecture for cross-platform compatibility.",
+            "Implementing efficient state management solutions.",
+            "Optimizing performance for smooth user experiences.",
         ],
     },
     {
@@ -62,17 +74,5 @@ const projects = ref([
             "Training a machine learning model to make the animes smoother and higher quality.",
         ],
     },
-    {
-        name: "Minion",
-        url: "https://github.com/minion-js",
-        image: "https://avatars.githubusercontent.com/u/355064894",
-        description: "Minion is a framework for building fast cross-platform mobile apps in React, Svelte and Vue.",
-        achievements: [
-            "Creating a framework that allows developers to build cross-platform mobile apps with ease.",
-            "Designing a flexible architecture for cross-platform compatibility.",
-            "Implementing efficient state management solutions.",
-            "Optimizing performance for smooth user experiences.",
-        ],
-    }
 ])
 </script>

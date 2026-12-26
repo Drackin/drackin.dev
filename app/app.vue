@@ -1,5 +1,5 @@
 <template>
-    <main class="w-full h-screen relative flex justify-center items-center">
+    <main class="w-full min-h-screen relative flex justify-center items-center">
         <NuxtLoadingIndicator
             :throttle="0"
             :duration="3000"
